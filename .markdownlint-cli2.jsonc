@@ -1,0 +1,12 @@
+{
+  // Line length is off because docs mix prose with links.
+  // Repeated headings are allowed across sections (roadmap phases, ADR copies).
+  "globs": ["**/*.md"],
+  "noProgress": true,
+  "config": {
+    "MD013": false,
+    "MD024": {
+      "siblings_only": true
+    }
+  }
+}
