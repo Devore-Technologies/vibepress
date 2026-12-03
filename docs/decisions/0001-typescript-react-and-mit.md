@@ -9,8 +9,10 @@
 vibepress needs a language, a UI library, and a license before any
 application code. The product is an open-source CMS that a person and an AI
 both edit. This record decides that stack and the license. It does not choose
-a React framework, a storage backend, an AI provider, or a host. Those stay
-on the [roadmap](../roadmap.md#open-decisions).
+a React framework, a storage backend, an AI provider, or a host. The
+framework, storage, and host are decided in
+[ADR 0006](0006-full-stack.md). The AI provider stays on the
+[roadmap](../roadmap.md#open-decisions).
 
 ## Decision Drivers
 
@@ -49,11 +51,12 @@ WordPress code. Running that code is a [non-goal](../vision.md#non-goals).
 - Bad, because WordPress plugins and themes will not run on this stack.
   Content import is a separate decision
   ([ADR 0005](0005-wordpress-content-import.md)).
-- Bad, because choosing React does not choose how a site is rendered. That
-  remains an open decision until a later ADR.
+- Bad, because choosing React does not, by itself, choose how a site is
+  rendered. That choice is [ADR 0006](0006-full-stack.md).
 
 ## More Information
 
 - [Vision](../vision.md)
 - [Roadmap](../roadmap.md)
 - [ADR 0002: Human-editable sites](0002-human-editable-sites.md)
+- [ADR 0006: Full stack](0006-full-stack.md)

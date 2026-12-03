@@ -2,10 +2,13 @@
 
 vibepress is an open-source, AI-first alternative to WordPress. It is a
 vibe-coding CMS: people describe a site in plain language, and the AI builds
-and edits it. The stack is TypeScript and React. A plugin is a bot template,
+and edits it. The language and UI library are TypeScript and React. Sites
+render with React Router v7, the API is Hono on Cloudflare Workers, and data
+lives in Cloudflare D1, R2, and KV. See
+[ADR 0006](docs/decisions/0006-full-stack.md). A plugin is a bot template,
 which is a prompt, a set of scoped tools, and an explicit list of
-least-privilege permissions. A template does not ship arbitrary code with full
-access to the site.
+least-privilege permissions. A template does not ship arbitrary code with
+full access to the site.
 
 ## Design bets
 
@@ -42,6 +45,9 @@ schema, or release yet.
 - [ADR 0003: Versioned AI changes](docs/decisions/0003-versioned-ai-changes.md)
 - [ADR 0004: Least-privilege bot templates](docs/decisions/0004-least-privilege-bot-templates.md)
 - [ADR 0005: First-class WordPress content import](docs/decisions/0005-wordpress-content-import.md)
+- [ADR 0006: Full stack](docs/decisions/0006-full-stack.md)
+- [ADR 0007: SEO, AEO, and GEO in core](docs/decisions/0007-seo-aeo-geo-in-core.md)
+- [Personal hub (first dogfood site)](docs/sites/personal-hub.md)
 
 ## License
 

@@ -38,9 +38,14 @@ This is the bet in
   for the sample.
 - Creating or repairing the sample does not require an AI call.
 
-M1 will have to pick a first file format, renderer, and storage approach in
-order to exit. Those picks are open today. When one is made, record it in a
-new ADR and remove it from the open list below.
+The sample is the public pages of the personal hub, the first dogfood site.
+See [sites/personal-hub.md](sites/personal-hub.md).
+
+M1 still has to pick a first file format before it can exit. The renderer
+and the storage backend are decided in
+[ADR 0006](decisions/0006-full-stack.md). The file format stays on the open
+list below. Runtime storage does not replace the human-editable text form
+from [ADR 0002](decisions/0002-human-editable-sites.md).
 
 ## M2: AI build and edit loop
 
@@ -58,8 +63,10 @@ source, and that change can be rolled back. This is the bet in
 - Restoring the previous version returns the sample to that version.
 - The history of an AI change is visible enough to review what changed.
 
-Demonstrating the loop needs one AI provider and one history mechanism.
-Neither is chosen yet. Record the choice in an ADR when it is made.
+Demonstrating the loop needs one AI provider. That provider is not chosen
+yet. Record it in an ADR when it is made. AI-change versions are snapshots
+in D1 and R2, per [ADR 0006](decisions/0006-full-stack.md). What a snapshot
+contains, and how rollback treats media, is still open.
 
 ## M3: Bot-template plugin runtime
 
@@ -111,24 +118,53 @@ An owner can publish a vibepress site from the editable source.
 - The steps are repeatable from the repository instructions.
 - A rollback from M2 is what gets deployed, or the document states the gap.
 
-The deploy target is an open decision.
+The deploy target is Cloudflare Workers, per
+[ADR 0006](decisions/0006-full-stack.md).
+
+## First dogfood site
+
+The first site this roadmap is aimed at is the site owner's personal hub:
+public pages, plus a private dashboard for their social accounts and online
+footprint, including GitHub. The spec is
+[sites/personal-hub.md](sites/personal-hub.md). M1's sample is the public
+pages. The dashboard can follow those pages. Publishing from the dashboard
+to any platform needs an explicit approval from the site owner. Integrations
+are least-privilege bot templates.
+
+## Discoverability (SEO, AEO, and GEO)
+
+Discoverability is core, not a plugin.
+[ADR 0007](decisions/0007-seo-aeo-geo-in-core.md) records that. It applies
+while M1 and M5 are built. It is not its own phase.
+
+- M1's renderer emits semantic HTML and schema.org JSON-LD for each content
+  type in the sample.
+- M5's published sample includes `sitemap.xml`, `robots.txt`, `llms.txt`,
+  canonical URLs, and Open Graph and other meta tags.
+- Core Web Vitals budgets (LCP, INP, and CLS) and a JavaScript budget are
+  enforced in CI after there is a site to measure. That check is later. It
+  is not an exit criterion for M0 or M1.
 
 ## Open decisions
 
-These are unresolved. An example only marks the shape of the question.
+These are unresolved. The rendering framework, the storage backend, and the
+deploy target are decided in [ADR 0006](decisions/0006-full-stack.md).
+Discoverability is decided in
+[ADR 0007](decisions/0007-seo-aeo-geo-in-core.md). Neither is listed here.
 
-- **Rendering framework.** TypeScript and React are accepted in
-  [ADR 0001](decisions/0001-typescript-react-and-mit.md). The framework that
-  renders a site is not. A meta-framework, a smaller custom renderer, or
-  another approach would all still fit that ADR.
-- **Storage backend.** Where pages, posts, media metadata, and settings live
-  is not decided. Files in a repository, a database, object storage, or a
-  mix are all still open.
+- **Content file format.** [ADR 0002](decisions/0002-human-editable-sites.md)
+  requires source and content a person can edit as text.
+  [ADR 0006](decisions/0006-full-stack.md) puts runtime data in D1, media in
+  R2, and cache entries in KV. The text format, and how it maps onto those
+  stores, is not decided.
 - **AI providers.** Which providers and models may build and edit a site, and
   whether the project vendors any of them, is not decided.
 - **Version history.** [ADR 0003](decisions/0003-versioned-ai-changes.md)
-  requires every AI change to be versioned and reversible. Git history,
-  content snapshots, and other stores are not decided among.
+  requires every AI change to be versioned and reversible. The store is
+  snapshots in D1 and R2
+  ([ADR 0006](decisions/0006-full-stack.md)). What a snapshot contains, how
+  a person inspects the change, and how rollback treats media are not
+  decided.
 - **Bot-template permissions.**
   [ADR 0004](decisions/0004-least-privilege-bot-templates.md) requires
   declared least-privilege permissions. The permission names, how tools are
@@ -140,5 +176,3 @@ These are unresolved. An example only marks the shape of the question.
   another interchange format is not decided.
 - **Editor identity.** How a human editor signs in, and which content they
   may change, is not decided.
-- **Deploy target.** Where a published site runs, and how it is shipped, is
-  not decided. See M5.

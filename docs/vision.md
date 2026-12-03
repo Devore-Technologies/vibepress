@@ -48,7 +48,8 @@ The intended loop, from a sentence to a site the owner still controls:
 5. A capability beyond the core (a form, a search index, comments) is a bot
    template. The template lists what it is allowed to do, and the runtime
    enforces that list.
-6. You publish the site. Hosting and deploy are still open. See the
+6. You publish the site on Cloudflare Workers. See
+   [ADR 0006](decisions/0006-full-stack.md) and the
    [roadmap](roadmap.md).
 
 The conversation is the interface. The artifact is files the owner can keep.
@@ -76,8 +77,9 @@ full-access arbitrary code. Details are in
 - Running WordPress themes or plugins, or staying compatible with WordPress
   PHP, hooks, or the block editor.
 - A closed, AI-only format that the owner cannot hand-edit.
-- Choosing an AI vendor, a React framework, a database, or a host in this
-  document. Those are [open decisions](roadmap.md#open-decisions).
+- Choosing an AI vendor in this document. The rendering framework, the
+  database, and the host are [ADR 0006](decisions/0006-full-stack.md). The
+  AI provider remains an [open decision](roadmap.md#open-decisions).
 - Covering every WordPress feature, or replacing the WordPress plugin
   directory, in the early milestones.
 - Training a foundation model. vibepress will call AI providers. It is not a

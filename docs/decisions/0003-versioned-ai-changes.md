@@ -11,6 +11,7 @@ easy to lose, and the site itself can disagree with it. The question is
 whether every AI change is durable and reversible. This record requires
 versioning and rollback. It leaves the history store open. Git history,
 snapshots, and other mechanisms are all still possible.
+[ADR 0006](0006-full-stack.md) later selects snapshots in D1 and R2.
 
 ## Decision Drivers
 
@@ -40,7 +41,9 @@ path.
 - Good, because a failed generation can be undone.
 - Good, because review can point at one change.
 - Bad, because the project has to store history along with the latest files.
-  The store is an [open decision](../roadmap.md#open-decisions).
+  The store is snapshots in D1 and R2
+  ([ADR 0006](0006-full-stack.md)). What each snapshot contains is still an
+  [open decision](../roadmap.md#open-decisions).
 - Bad, because rollback has to define what happens to media and other blobs
   that changed in that version. M2 has to specify that with the mechanism.
 
@@ -49,3 +52,4 @@ path.
 - [Vision](../vision.md)
 - [Roadmap, M2](../roadmap.md#m2-ai-build-and-edit-loop)
 - [ADR 0002: Human-editable sites](0002-human-editable-sites.md)
+- [ADR 0006: Full stack](0006-full-stack.md)
